@@ -7,3 +7,4 @@ overrides:
   "viem@2.33.3>ws": "8.23.4"
   "@joshwooding/vite-plugin-react-docgen-typescript@0.5.0>glob": "14.0.9"
   "@typescript-eslint/typescript-estree@7.17.0>minimatch": "11.0.22"
+  "@walletconnect/core@2.21.3>es-toolkit": "1.54.0"
