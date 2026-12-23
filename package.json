@@ -16,7 +16,6 @@
     "test": "vitest test"
   },
   "devDependencies": {
-    "@turbo/gen": "1.13.3",
     "eslint": "8.51.0",
     "eslint-config-custom": "workspace:*",
     "prettier": "latest",
