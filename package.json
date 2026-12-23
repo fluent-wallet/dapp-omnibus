@@ -23,7 +23,7 @@
     "tsup": "^7.1.0",
     "turbo": "1.13.3",
     "typescript": "^5.1.6",
-    "vitest": "^1.6.0"
+    "vitest": "^4.1.12"
   },
   "packageManager": "pnpm@10.10.0",
   "name": "dapp-omnibus",
