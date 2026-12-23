@@ -1,6 +1,7 @@
 # Development requirements
 
 Use pnpm 10.10.0 for this workspace. The release workflow runs on Node.js 24.x.
+The `components-docs` project requires Node.js `^20.0.0 || >=22.0.0`.
 Vitest requires Node.js `^20.0.0 || ^22.0.0 || >=24.0.0`.
 
 # How to add a dependency to a sub-project
