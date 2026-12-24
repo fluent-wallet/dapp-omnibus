@@ -1,13 +1,14 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "globalDependencies": ["**/.env.*local"],
-  "pipeline": {
+  "tasks": {
     "build": {
       "outputs": ["dist/**"]
     },
     "lint": {},
     "dev": {
       "cache": false,
+      "passThroughEnv": ["STORYBOOK_*"],
       "persistent": true
     },
     "dev:custom": {

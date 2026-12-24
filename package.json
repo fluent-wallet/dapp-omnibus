@@ -2,10 +2,10 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
-    "build:lib": "turbo run build  --scope=ui-components --scope=dapp-components --scope=dapp-utils --scope=react-utils --scope=utils",
-    "build:ui": "turbo run build  --scope=ui-components",
-    "dev:components": "turbo run dev --scope=components-docs",
-    "dev:custom": "turbo run dev:custom --scope=components-docs",
+    "build:lib": "turbo run build --filter=...@cfx-kit/ui-components --filter=...@cfx-kit/dapp-components --filter=...@cfx-kit/dapp-utils --filter=...@cfx-kit/react-utils --filter=...@cfx-kit/utils",
+    "build:ui": "turbo run build --filter=...@cfx-kit/ui-components",
+    "dev:components": "turbo run dev --filter=components-docs",
+    "dev:custom": "turbo run dev:custom --filter=components-docs",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "changeset": "changeset",
@@ -19,7 +19,7 @@
     "eslint-config-custom": "workspace:*",
     "prettier": "latest",
     "tsup": "^7.1.0",
-    "turbo": "1.13.3",
+    "turbo": "2.11.17",
     "typescript": "^5.1.6",
     "vitest": "^4.1.12"
   },
