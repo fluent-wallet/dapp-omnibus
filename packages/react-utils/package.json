@@ -31,7 +31,6 @@
     "localstorage-enhance": "^1.0.8",
     "lodash-es": "^4.18.1",
     "recoil": "^0.7.7",
-    "recoil-nexus": "^0.5.0",
     "zustand": "^4.3.9"
   },
   "devDependencies": {

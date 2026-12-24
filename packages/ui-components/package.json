@@ -31,7 +31,6 @@
     "@zag-js/dialog": "^0.19.1",
     "@zag-js/popover": "^0.19.1",
     "@zag-js/react": "^0.19.1",
-    "@zag-js/select": "^0.19.1",
     "@zag-js/switch": "^0.19.1",
     "@zag-js/tooltip": "^0.19.1",
     "@zag-js/pagination": "^0.19.1",

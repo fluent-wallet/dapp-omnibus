@@ -6,13 +6,13 @@
   "scripts": {
     "dev:custom": "vite --host",
     "dev": "storybook dev -p 6006",
-    "build": ""
+    "build": "",
+    "lint": "eslint src --ext .ts,.tsx"
   },
   "dependencies": {
     "@cfx-kit/dapp-utils": "workspace:*",
     "@cfx-kit/react-utils": "workspace:*",
     "@cfx-kit/ui-components": "workspace:*",
-    "@cfx-kit/utils": "workspace:*",
     "@cfxjs/use-wallet-react": "0.0.8",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -28,13 +28,7 @@
     "@storybook/react-vite": "8.6.20",
     "@types/react": "18.0.37",
     "@types/react-dom": "18.0.11",
-    "@typescript-eslint/eslint-plugin": "5.59.0",
-    "@typescript-eslint/parser": "5.59.0",
     "@vitejs/plugin-react-swc": "3.11.0",
-    "eslint": "8.38.0",
-    "eslint-plugin-react-hooks": "4.6.0",
-    "eslint-plugin-react-refresh": "0.3.4",
-    "prop-types": "15.8.1",
     "storybook": "8.6.20",
     "vite": "6.4.6"
   },
