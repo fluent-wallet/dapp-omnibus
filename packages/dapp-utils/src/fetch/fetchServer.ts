@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/ban-types */
 import ky, { Options } from 'ky';
 import { fetchBase, isFunction } from './utils';
 
@@ -17,9 +16,11 @@ export const createFetchServer = ({
   postHandler,
 }: {
   prefixUrl?: string;
+  /* eslint-disable @typescript-eslint/no-unsafe-function-type -- Preserve the public handler signatures. */
   responseHandler?: Function;
   getHandler?: Function;
   postHandler?: Function;
+  /* eslint-enable @typescript-eslint/no-unsafe-function-type */
 }) => {
   const original = ky.create({
     prefixUrl,

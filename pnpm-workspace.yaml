@@ -6,7 +6,6 @@ overrides:
   "viem@2.31.0>ws": "8.23.4"
   "viem@2.33.3>ws": "8.23.4"
   "@joshwooding/vite-plugin-react-docgen-typescript@0.5.0>glob": "14.0.9"
-  "@typescript-eslint/typescript-estree@7.17.0>minimatch": "11.0.22"
   "@walletconnect/core@2.21.3>es-toolkit": "1.54.0"
   "@walletconnect/utils@2.21.3>query-string": "-"
   "@storybook/addon-actions@8.6.20>uuid": "11.1.1"

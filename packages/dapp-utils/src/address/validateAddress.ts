@@ -261,7 +261,7 @@ export const validateConfluxAddress = (address: string) => {
   try {
     decode(address);
     return true;
-  } catch (e) {
+  } catch {
     return false;
   }
 };

@@ -17,7 +17,7 @@ export function isBase32Address(address: string, { useCache = true }: IsBase32Ad
     try {
       const addr = convertBase32ToHex(address as Base32Address);
       return !!addr;
-    } catch (error) {
+    } catch {
       return false;
     }
   })();
