@@ -1,6 +1,5 @@
 import { useEffect, type FC } from 'react';
-import { fetchChain, fetchChainBatch, fetchChainMulticall } from '@cfx-kit/dapp-utils/src/fetch';
-import { createERC20Contract, createERC721Contract } from '@cfx-kit/dapp-utils/src/contract';
+import { fetchChain, fetchChainMulticall } from '@cfx-kit/dapp-utils/src/fetch';
 
 export const CFX_ESPACE_TESTNET_SCAN_OPENAPI = 'https://evmapi-testnet.confluxscan.io';
 export const CFX_ESPACE_TESTNET_SCAN = 'https://evmtestnet.confluxscan.io';
@@ -62,7 +61,7 @@ export function fetchContractAsset(params: {
   contractAddress: string;
   assetType: AssetType.ERC20 | AssetType.ERC721;
 }): Promise<string>;
-export function fetchContractAsset({ networkType, endpoint, account, contractAddress, tokenId, assetType}: {
+export function fetchContractAsset({ networkType, endpoint, account, contractAddress, assetType }: {
   networkType: NetworkType;
   endpoint: string;
   account: string;

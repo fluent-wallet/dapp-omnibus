@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/ban-types */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import LocalStorage from 'localstorage-enhance';
 import { isEqual } from 'lodash-es';
-export const isFunction = (obj: unknown): obj is Function => typeof obj === 'function';
+export const isFunction = (obj: unknown) => typeof obj === 'function';
 const lastCache = new Map<string, { timestamp: number | null; data: unknown }>();
 const promiseCache = new Map<string, Promise<unknown>>();
 
@@ -50,7 +49,7 @@ export const withInitCache = <T extends (...params: any) => Promise<unknown>>(fe
     let cacheKey: string | null = null;
     try {
       cacheKey = JSON.stringify(args);
-    } catch (_) {
+    } catch {
       return fetcher(...args);
     }
 

@@ -7,6 +7,7 @@ export type RenderOptions = Omit<ToastOptions, 'render'> & {
   dismiss(): void;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Keep the exported interface open for declaration merging.
 export interface Props {}
 
 const Toast = ({ actor }: Props & { actor: Service }) => {

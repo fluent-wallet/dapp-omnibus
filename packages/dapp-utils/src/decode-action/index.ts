@@ -694,8 +694,7 @@ export const decodeData = (
             args: result && result.args,
             content: dataContent,
         };
-    } catch (error) {
-        // console.log(error);
+    } catch {
         return {
             args: undefined,
             content: undefined,

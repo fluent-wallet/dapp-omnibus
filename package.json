@@ -2,11 +2,10 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
-    "build:lib": "turbo run build  --scope=ui-components --scope=dapp-components --scope=dapp-utils --scope=react-utils --scope=utils",
-    "build:ui": "turbo run build  --scope=ui-components",
-    "dev:components": "turbo run dev --scope=components-docs",
-    "dev:utils": "turbo run dev --scope=utils-docs",
-    "dev:custom": "turbo run dev:custom --scope=components-docs",
+    "build:lib": "turbo run build --filter=...@cfx-kit/ui-components --filter=...@cfx-kit/dapp-components --filter=...@cfx-kit/dapp-utils --filter=...@cfx-kit/react-utils --filter=...@cfx-kit/utils",
+    "build:ui": "turbo run build --filter=...@cfx-kit/ui-components",
+    "dev:components": "turbo run dev --filter=components-docs",
+    "dev:custom": "turbo run dev:custom --filter=components-docs",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "changeset": "changeset",
@@ -16,19 +15,17 @@
     "test": "vitest test"
   },
   "devDependencies": {
-    "@turbo/gen": "1.13.3",
-    "eslint": "8.51.0",
+    "eslint": "8.57.1",
     "eslint-config-custom": "workspace:*",
     "prettier": "latest",
-    "tsup": "^7.1.0",
-    "turbo": "1.13.3",
+    "tsup": "^8.5.1",
+    "turbo": "2.11.17",
     "typescript": "^5.1.6",
-    "vitest": "^1.6.0"
+    "vitest": "^4.1.12"
   },
   "packageManager": "pnpm@10.10.0",
   "name": "dapp-omnibus",
   "dependencies": {
-    "@changesets/cli": "^2.26.2",
-    "eslint-plugin-turbo": "^2.0.3"
+    "@changesets/cli": "^2.26.2"
   }
 }

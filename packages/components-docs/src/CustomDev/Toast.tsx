@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 import { useToast, type RenderOptions } from '@cfx-kit/ui-components/src/Toast';
 
-const render: FC<RenderOptions> = ({ type, dismiss }: RenderOptions) => {
+const render: FC<RenderOptions> = ({ dismiss }) => {
   return (
     <div style={{ background: 'red' }}>
       <div>My custom toast</div>

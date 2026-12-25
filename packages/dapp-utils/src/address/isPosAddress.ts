@@ -13,7 +13,7 @@
 export function isPosAddress(address: string) {
   try {
     return address.startsWith('0x') && address.length === 66;
-  } catch (e) {
+  } catch {
     return false;
   }
 }

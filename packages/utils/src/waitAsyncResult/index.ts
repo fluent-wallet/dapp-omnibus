@@ -6,9 +6,8 @@ async function* poll<T>({ fetcher, interval, checkTimeout }: { fetcher: () => Pr
         yield result;
         break;
       }
-    } catch (err) {
-      // console.error('Error in fetcher:', err);
-      // break;
+    } catch {
+      // Retry failed requests until the timeout is reached.
     }
     if (checkTimeout()) {
       break;

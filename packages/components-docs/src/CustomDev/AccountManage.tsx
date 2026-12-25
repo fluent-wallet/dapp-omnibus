@@ -8,20 +8,18 @@ import {
   useChainId,
   useBalance,
   sendTransaction,
-  typedSign,
   personalSign,
   useRegisteredWallets,
   disconnect,
   createPrioritySorter,
 } from '@cfx-kit/react-utils/src/AccountManage';
 import {
-  MetaMaskProvider,
   FluentEthereumProvider,
   CoinbaseProvider,
   createWalletConnectProvider,
   register6963Wallet,
 } from '@cfx-kit/react-utils/src/AccountManagePlugins';
-import { connect as connectFluent, useAccount as useAccountFluent, useChainId as useChainIdFluent, useStatus as useStatusFluent, useBalance as useBalanceFluent } from '@cfxjs/use-wallet-react/conflux/Fluent';
+import { connect as connectFluent, useAccount as useAccountFluent, useChainId as useChainIdFluent, useStatus as useStatusFluent } from '@cfxjs/use-wallet-react/conflux/Fluent';
 import { Unit } from '@cfxjs/use-wallet-react/ethereum';
 
 const WalletConnectProvider = createWalletConnectProvider({

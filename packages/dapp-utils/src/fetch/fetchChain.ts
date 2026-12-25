@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/ban-types */
 import ky, { type Options } from 'ky';
 import { fetchBase, isFunction } from './utils';
 import { createMulticallContract } from '../contract';
@@ -12,6 +11,7 @@ export interface Params {
   params?: Array<unknown>;
   options?: Options;
   throttle?: false | number;
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type -- Preserve the public handler signature.
   responseHandler?: Function;
 }
 
