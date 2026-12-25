@@ -1,5 +1,12 @@
 # @cfx-kit/react-utils
 
+## 0.0.71
+
+### Patch Changes
+
+- Updated dependencies [dd1d943]
+  - @cfx-kit/dapp-utils@1.0.0
+
 ## 0.0.70
 
 ### Patch Changes

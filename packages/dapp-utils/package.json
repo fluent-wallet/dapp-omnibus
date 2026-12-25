@@ -1,6 +1,6 @@
 {
   "name": "@cfx-kit/dapp-utils",
-  "version": "0.2.16",
+  "version": "1.0.0",
   "type": "module",
   "keywords": [
     "dapp",

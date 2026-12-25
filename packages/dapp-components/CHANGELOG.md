@@ -1,5 +1,12 @@
 # @cfx-kit/dapp-components
 
+## 0.0.51
+
+### Patch Changes
+
+- Updated dependencies [dd1d943]
+  - @cfx-kit/dapp-utils@1.0.0
+
 ## 0.0.50
 
 ### Patch Changes
