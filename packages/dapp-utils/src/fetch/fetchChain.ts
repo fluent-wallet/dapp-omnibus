@@ -4,6 +4,25 @@ import { fetchBase, isFunction } from './utils';
 import { createMulticallContract } from '../contract';
 let id = 0;
 
+function getDefaultCallMethod(url: string | URL): 'cfx_call' | 'eth_call' {
+  try {
+    const { hostname } = new URL(url, globalThis.location?.href);
+    const nodeName = hostname.match(/(?:^|\.)([^.]+)\.confluxrpc\.(?:com|org)\.?$/)?.[1];
+    // evmtest and cfxtest share the same suffix but use different RPC methods.
+    if (!nodeName || nodeName.startsWith('evm')) return 'eth_call';
+    return /(?:main|test)(?:-|$)/.test(nodeName) ? 'cfx_call' : 'eth_call';
+  } catch {
+    return 'eth_call';
+  }
+}
+
+function getRpcCacheKey(url: string, json: unknown, { prefixUrl, searchParams }: Options = {}) {
+  // Ky appends the path to prefixUrl even when the prefix has no trailing slash.
+  const endpoint = prefixUrl ? `${String(prefixUrl).replace(/\/$/, '')}/${url}` : url;
+  const query = searchParams instanceof URLSearchParams ? searchParams.toString() : searchParams;
+  return JSON.stringify([endpoint, query, json]);
+}
+
 export interface Params {
   url: string;
   key?: string;
@@ -17,12 +36,12 @@ export interface Params {
 
 /**
  * 
- * @param {string} url - Default eSpace RpcUrl.
- * @param {string} method - Default 'cfx_call' or 'eth_call'.
+ * @param {string} url - RPC endpoint.
+ * @param {string} method - Inferred from the RPC hostname. Set 'cfx_call' explicitly for custom Core Space endpoints and proxies.
  * @param {Array<unknown>} params - Json rpc params.
  * @param {Options} options - ky options.
  * @param {number} throttle - Default 250(ms). New requests made within the last request throttle time will not be sent.
- * @param {string} key - Throttle Cache key. If not set, use stringify(method & params) as key.
+ * @param {string} key - Overrides the default cache key based on the RPC endpoint, method and params.
  * 
  * @example
  * fetchChain({
@@ -37,7 +56,7 @@ export interface Params {
 export const fetchChain = <T>({ url, key, method, params, options, throttle, responseHandler }: Params): Promise<T> => {
   const json = {
     jsonrpc: '2.0',
-    method: method ?? (url.includes('test.confluxrpc.com') || url.includes('main.confluxrpc.com') ? 'cfx_call' : 'eth_call'),
+    method: method ?? getDefaultCallMethod(options?.prefixUrl || url),
     params,
   };
 
@@ -48,7 +67,7 @@ export const fetchChain = <T>({ url, key, method, params, options, throttle, res
   };
 
   return fetchBase({
-    key: key ?? JSON.stringify(json),
+    key: key ?? getRpcCacheKey(url, json, options),
     throttle,
     fetcher: () =>
       ky
@@ -97,10 +116,11 @@ export function fetchChainBatch<T>({
   const json: Array<Pick<Params, 'method' | 'params'> & { jsonrpc: string }> = [];
   if (Array.isArray(rpcs) || rpcs instanceof Object) {
     const arr = Array.isArray(rpcs) ? rpcs : Object.values(rpcs);
+    const defaultMethod = getDefaultCallMethod(options?.prefixUrl || url);
     arr.forEach((rpc) => {
       json.push({
         jsonrpc: '2.0',
-        method: rpc?.method ?? (url.includes('test.confluxrpc.com') || url.includes('main.confluxrpc.com') ? 'cfx_call' : 'eth_call'),
+        method: rpc?.method ?? defaultMethod,
         params: rpc?.params,
       });
     });
@@ -112,7 +132,7 @@ export function fetchChainBatch<T>({
   const jsonWithId = json.map((item) => ({ ...item, id: ++id }));
 
   return fetchBase({
-    key: key ?? JSON.stringify(json),
+    key: key ?? getRpcCacheKey(url, json, options),
     throttle,
     fetcher: () =>
       ky
@@ -168,7 +188,7 @@ export const fetchChainMulticall = <T extends Array<Data> | Record<string, Data>
   data,
 }: FetchChainMulticallParams & { data: T }) => {
   const multicallContract = createMulticallContract(multicallContractAddress);
-  const _method = method ?? (url.includes('test.confluxrpc.com') || url.includes('main.confluxrpc.com') ? 'cfx_call' : 'eth_call');
+  const _method = method ?? getDefaultCallMethod(url);
 
   let _data: Array<Data>;
   if (Array.isArray(data) || data instanceof Object) {
@@ -211,7 +231,7 @@ export const createFetchChainMulticall =
   <T extends Array<Data> | Record<string, Data>>(params: Omit<FetchChainMulticallParams, 'url' | 'method' | 'multicallContractAddress'> & { data: T }) =>
     fetchChainMulticall<T>({
       url,
-      method: method ?? (url.includes('test.confluxrpc.com') || url.includes('main.confluxrpc.com') ? 'cfx_call' : 'eth_call'),
+      method,
       multicallContractAddress,
       ...params,
     });
