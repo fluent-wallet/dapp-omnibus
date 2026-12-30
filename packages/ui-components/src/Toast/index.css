@@ -11,7 +11,7 @@
   gap: 8px;
   overflow-y: auto;
   pointer-events: none;
-  outline: none;
+  outline: revert;
   list-style: none;
 }
 
