@@ -62,7 +62,7 @@ const fetchNFTTokenInfo = ({ address, tokenId }: { address: string; tokenId: str
     rpcServer: import.meta.env.VITE_ESpaceRpcUrl,
     contractType: '721',
     formatContractMetadata: (metadata) => ({ detail: { metadata } }),
-    formatServerError: (e, m) => m,
+    formatServerError: (_error, metadata) => metadata,
   }).catch(() => null);
 
 const App: FC = () => {

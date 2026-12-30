@@ -9,11 +9,65 @@
   "homepage": "https://github.com/fluent-wallet/dapp-omnibus#readme",
   "license": "MIT",
   "repository": "https://github.com/fluent-wallet/dapp-omnibus/tree/main/packages/ui-components",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./Accordion": {
+      "types": "./dist/Accordion.d.ts",
+      "default": "./dist/Accordion.js"
+    },
+    "./Checkbox": {
+      "types": "./dist/Checkbox.d.ts",
+      "default": "./dist/Checkbox.js"
+    },
+    "./Dialog": {
+      "types": "./dist/Dialog.d.ts",
+      "default": "./dist/Dialog.js"
+    },
+    "./Pagination": {
+      "types": "./dist/Pagination.d.ts",
+      "default": "./dist/Pagination.js"
+    },
+    "./Popover": {
+      "types": "./dist/Popover.d.ts",
+      "default": "./dist/Popover.js"
+    },
+    "./Spin": {
+      "types": "./dist/Spin.d.ts",
+      "default": "./dist/Spin.js"
+    },
+    "./Switch": {
+      "types": "./dist/Switch.d.ts",
+      "default": "./dist/Switch.js"
+    },
+    "./Toast": {
+      "types": "./dist/Toast.d.ts",
+      "default": "./dist/Toast.js"
+    },
+    "./Tooltip": {
+      "types": "./dist/Tooltip.d.ts",
+      "default": "./dist/Tooltip.js"
+    },
+    "./*.css": "./dist/*.css",
+    "./dist/*.css": "./dist/*.css",
+    "./dist/*.js": "./dist/*.js",
+    "./dist/*.d.ts": "./dist/*.d.ts",
+    "./dist/*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist/"
+    "dist/",
+    "MIGRATION.md"
   ],
   "publishConfig": {
     "access": "public"
@@ -22,25 +76,28 @@
     "url": "https://github.com/fluent-wallet/dapp-omnibus/issues"
   },
   "devDependencies": {
-    "@types/react": "^18.0.37",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "happy-dom": "^21.0.4",
     "tsconfig": "workspace:*"
   },
+  "dependencies": {
+    "@radix-ui/react-accordion": "^1.3.8",
+    "@radix-ui/react-checkbox": "^1.4.8",
+    "@radix-ui/react-dialog": "^1.3.8",
+    "@radix-ui/react-popover": "^1.5.1",
+    "@radix-ui/react-switch": "^1.4.8",
+    "@radix-ui/react-toast": "^1.3.8",
+    "@radix-ui/react-tooltip": "^1.5.3"
+  },
   "peerDependencies": {
-    "@zag-js/accordion": "^0.19.1",
-    "@zag-js/checkbox": "^0.19.1",
-    "@zag-js/dialog": "^0.19.1",
-    "@zag-js/popover": "^0.19.1",
-    "@zag-js/react": "^0.19.1",
-    "@zag-js/switch": "^0.19.1",
-    "@zag-js/tooltip": "^0.19.1",
-    "@zag-js/pagination": "^0.19.1",
-    "@zag-js/toast": "^0.19.1",
-    "react": "^18.0.0"
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
   },
   "scripts": {
     "build": "pnpm lint && pnpm typecheck && tsup --dts",
+    "build:dev": "pnpm run build --no-clean --no-splitting",
     "lint": "eslint src --ext .ts,.tsx",
     "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {}
+  }
 }

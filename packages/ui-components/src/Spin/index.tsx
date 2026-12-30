@@ -1,14 +1,15 @@
-import React, { type ComponentProps } from 'react';
-import './index.css';
+import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 
-const Spin: React.FC<ComponentProps<'div'>> = ({ className }) => {
-  return (
-    <span className={`ui-spin-wrapper${className ? ` ${className}` : ''}`}>
-      <svg className="ui-spin" viewBox="25 25 50 50">
-        <circle className="ui-spin-path" cx="50" cy="50" r="20" fill="none" />
-      </svg>
-    </span>
-  );
-};
+export type SpinProps = Omit<ComponentPropsWithoutRef<'span'>, 'dangerouslySetInnerHTML'>;
+
+const Spin = forwardRef<HTMLSpanElement, SpinProps>(({ className, children, ...props }, ref) => (
+  <span ref={ref} className={['ui-spin-wrapper', className].filter(Boolean).join(' ')} {...props}>
+    <svg className="ui-spin" viewBox="25 25 50 50">
+      <circle className="ui-spin-path" cx="50" cy="50" r="20" fill="none" />
+    </svg>
+    {children}
+  </span>
+));
+Spin.displayName = 'Spin';
 
 export default Spin;

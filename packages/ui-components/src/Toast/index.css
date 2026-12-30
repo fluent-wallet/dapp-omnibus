@@ -1,0 +1,118 @@
+.ui-toast-viewport {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 300;
+  display: flex;
+  width: min(100vw - 32px, 380px);
+  max-height: 100vh;
+  margin: 0;
+  padding: 16px;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  pointer-events: none;
+  outline: none;
+  list-style: none;
+}
+
+.ui-toast-viewport:has(> .ui-toast-root[data-state='open']) {
+  pointer-events: auto;
+}
+
+.ui-toast-viewport[data-placement='top-start'] {
+  top: 0;
+  inset-inline-start: 0;
+}
+
+.ui-toast-viewport[data-placement='top'] {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ui-toast-viewport[data-placement='top-end'] {
+  top: 0;
+  inset-inline-end: 0;
+}
+
+.ui-toast-viewport[data-placement='bottom-start'] {
+  bottom: 0;
+  inset-inline-start: 0;
+}
+
+.ui-toast-viewport[data-placement='bottom'] {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ui-toast-viewport[data-placement='bottom-end'] {
+  inset-inline-end: 0;
+  bottom: 0;
+}
+
+.ui-toast-root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: start;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 22%);
+}
+
+.ui-toast-root[data-state='closed'] {
+  --ui-toast-pointer-events: none;
+}
+
+.ui-toast-root[data-state='closed']:where([data-force-mounted]) {
+  display: none;
+}
+
+.ui-toast-root[data-swipe-direction='left'],
+.ui-toast-root[data-swipe-direction='right'] {
+  --ui-toast-touch-action: pan-y;
+}
+
+.ui-toast-title,
+.ui-toast-description {
+  grid-column: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-toast-title {
+  font-weight: 600;
+}
+
+.ui-toast-description {
+  color: #cbd5e1;
+}
+
+.ui-toast-action,
+.ui-toast-close {
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ui-toast-root .ui-toast-action {
+  grid-column: 1;
+  justify-self: start;
+  border-radius: 4px;
+  background: #334155;
+}
+
+.ui-toast-close {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  opacity: 0.75;
+}
+
+.ui-toast-close:hover {
+  opacity: 1;
+}

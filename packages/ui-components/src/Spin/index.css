@@ -2,11 +2,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 1em;
-  height: 1em;
+  width: fit-content;
+  min-height: 1em;
 }
 
 .ui-spin {
+  flex-shrink: 0;
   width: 1em;
   height: 1em;
   animation: ui-spin-rotation 2s linear infinite;

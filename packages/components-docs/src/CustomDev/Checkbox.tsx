@@ -1,12 +1,15 @@
 import { type FC } from 'react';
-import Checkbox from '@cfx-kit/ui-components/src/Checkbox';
+import { Checkbox } from '@cfx-kit/ui-components';
 
 const App: FC = () => {
   return (
     <>
-      <Checkbox defaultChecked>
-        123
-      </Checkbox>
+      <label>
+        <Checkbox.Root defaultChecked aria-label="Enable notifications">
+          <Checkbox.Indicator />
+        </Checkbox.Root>
+        <span>Enable notifications</span>
+      </label>
     </>
   );
 };
