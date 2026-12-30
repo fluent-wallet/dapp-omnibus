@@ -7,7 +7,8 @@ type PageItem = number | 'ellipsis';
 // Bound the render window even when both the item count and sibling count are huge.
 const MAX_SIBLING_COUNT = 100;
 
-export interface PaginationProps extends Omit<ComponentPropsWithoutRef<'nav'>, 'onChange'> {
+export interface PaginationProps
+  extends Omit<ComponentPropsWithoutRef<'nav'>, 'onChange' | 'children' | 'dangerouslySetInnerHTML'> {
   count: number;
   pageSize?: number;
   page?: number;
