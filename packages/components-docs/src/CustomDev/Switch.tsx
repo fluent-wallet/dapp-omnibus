@@ -1,12 +1,15 @@
 import { type FC } from 'react';
-import Switch from '@cfx-kit/ui-components/src/Switch';
+import { Switch } from '@cfx-kit/ui-components';
 
 const App: FC = () => {
   return (
     <>
-      <Switch defaultChecked>
-        123
-      </Switch>
+      <label>
+        <Switch.Root defaultChecked aria-label="Enable feature">
+          <Switch.Thumb />
+        </Switch.Root>
+        <span>Enable feature</span>
+      </label>
     </>
   );
 };

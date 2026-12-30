@@ -12,7 +12,7 @@ const App: FC = () => {
         data: ERC20Contract.encodeFunctionData('totalSupply', []),
         to: ERC20Contract.address,
       }],
-      responseHandler: (res: string) => ERC20Contract.decodeFunctionResult('totalSupply', res)?.[0]
+      responseHandler: (res: `0x${string}`) => ERC20Contract.decodeFunctionResult('totalSupply', res)?.[0]
     }).then((res) => {
       console.log(res);
     });

@@ -1,11 +1,14 @@
-@layer tooltip-inner {
-  .ui-tooltip [data-part='arrow'] {
-    --arrow-size: 6px;
-    --arrow-background: black;
-  }
+.ui-tooltip-content {
+  /* Match Dialog and Popover so the most recently mounted portal paints on top. */
+  z-index: 200;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background-color: black;
+  color: white;
+  font-size: 14px;
+  line-height: 1.3;
+}
 
-  .ui-tooltip [data-part='content'] {
-    color: white;
-    background-color: black;
-  }
+.ui-tooltip-arrow {
+  fill: black;
 }

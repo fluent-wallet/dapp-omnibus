@@ -1,0 +1,44 @@
+.ui-pagination {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-pagination-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-pagination .ui-pagination-button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.ui-pagination-button[aria-current='page'] {
+  border-color: #3182ce;
+  background: #2b6cb0;
+  color: #ffffff;
+}
+
+.ui-pagination-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ui-pagination-ellipsis {
+  min-width: 32px;
+  text-align: center;
+}

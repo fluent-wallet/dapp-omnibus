@@ -1,35 +1,31 @@
-import { useId, forwardRef, type ComponentProps } from 'react';
-import { machine, connect, type Api } from '@zag-js/accordion';
-import { useMachine, normalizeProps } from '@zag-js/react';
+'use client';
 
-interface Props extends Omit<ComponentProps<'div'>, 'children'> {
-  id?: string;
-  multiple?: boolean;
-  collapsible?: boolean;
-  disabled?: boolean;
-  children?: ({
-    getItemProps,
-    getTriggerProps,
-    getContentProps,
-  }: {
-    getItemProps: Api['getItemProps'];
-    getTriggerProps: Api['getTriggerProps'];
-    getContentProps: Api['getContentProps'];
-  }) => JSX.Element | Array<JSX.Element>;
-}
+import * as AccordionPrimitive from '@radix-ui/react-accordion';
+import { forwardRef } from 'react';
 
-const Accordion = forwardRef<HTMLDivElement, Props>(({ id, children, multiple, collapsible = true, disabled, ...props }, _forwardRef) => {
-  const uniqueId = useId();
-  const [state, send] = useMachine(machine({ id: id ?? uniqueId, multiple, collapsible, disabled }));
-  const api = connect(state, send, normalizeProps);
+const Root = forwardRef<HTMLDivElement, AccordionPrimitive.AccordionSingleProps | AccordionPrimitive.AccordionMultipleProps>(({ className, ...props }, ref) => (
+  <AccordionPrimitive.Root ref={ref} className={['ui-accordion', className].filter(Boolean).join(' ')} {...props} />
+));
+Root.displayName = 'Accordion.Root';
 
-  return (
-    <div ref={_forwardRef} {...api.rootProps} {...props}>
-      {typeof children !== 'function'
-        ? null
-        : children({ getItemProps: api.getItemProps, getTriggerProps: api.getTriggerProps, getContentProps: api.getContentProps })}
-    </div>
-  );
-});
+const Item = forwardRef<HTMLDivElement, AccordionPrimitive.AccordionItemProps>(({ className, ...props }, ref) => (
+  <AccordionPrimitive.Item ref={ref} className={['ui-accordion-item', className].filter(Boolean).join(' ')} {...props} />
+));
+Item.displayName = 'Accordion.Item';
 
-export default Accordion;
+const Header = forwardRef<HTMLHeadingElement, AccordionPrimitive.AccordionHeaderProps>(({ className, ...props }, ref) => (
+  <AccordionPrimitive.Header ref={ref} className={['ui-accordion-header', className].filter(Boolean).join(' ')} {...props} />
+));
+Header.displayName = 'Accordion.Header';
+
+const Trigger = forwardRef<HTMLButtonElement, AccordionPrimitive.AccordionTriggerProps>(({ className, ...props }, ref) => (
+  <AccordionPrimitive.Trigger ref={ref} className={['ui-accordion-trigger', className].filter(Boolean).join(' ')} {...props} />
+));
+Trigger.displayName = 'Accordion.Trigger';
+
+const Content = forwardRef<HTMLDivElement, AccordionPrimitive.AccordionContentProps>(({ className, ...props }, ref) => (
+  <AccordionPrimitive.Content ref={ref} className={['ui-accordion-content', className].filter(Boolean).join(' ')} {...props} />
+));
+Content.displayName = 'Accordion.Content';
+
+export { Root, Item, Header, Trigger, Content };

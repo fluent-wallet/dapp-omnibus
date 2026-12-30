@@ -1,38 +1,19 @@
-import { type FC } from 'react';
-import { useToast, type RenderOptions } from '@cfx-kit/ui-components/src/Toast';
-
-const render: FC<RenderOptions> = ({ dismiss }) => {
-  return (
-    <div style={{ background: 'red' }}>
-      <div>My custom toast</div>
-      <button onClick={dismiss}>close</button>
-    </div>
-  );
-};
+import { useState, type FC } from 'react';
+import { Toast } from '@cfx-kit/ui-components';
 
 const App: FC = () => {
-  const toast = useToast();
+  const [open, setOpen] = useState(false);
 
   return (
     <div>
-      <button
-        onClick={() => {
-          toast.create({ title: 'Hello', placement: 'top-end', render });
-        }}
-      >
-        Add top-right toast
+      <button type="button" onClick={() => setOpen(true)}>
+        Add toast
       </button>
-      <button
-        onClick={() => {
-          toast.create({
-            title: 'Data submitted!',
-            type: 'success',
-            placement: 'bottom-end',
-          });
-        }}
-      >
-        Add bottom-right toast
-      </button>
+      <Toast.Root open={open} onOpenChange={setOpen}>
+        <Toast.Title>Data submitted!</Toast.Title>
+        <Toast.Description>The Radix toast API is now declarative.</Toast.Description>
+        <Toast.Close aria-label="Close">Close</Toast.Close>
+      </Toast.Root>
     </div>
   );
 };

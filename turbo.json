@@ -6,12 +6,16 @@
       "outputs": ["dist/**"]
     },
     "lint": {},
-    "dev": {
+    "@cfx-kit/ui-components#build:dev": {
+      "cache": false
+    },
+    "components-docs#dev": {
       "cache": false,
       "passThroughEnv": ["STORYBOOK_*"],
       "persistent": true
     },
-    "dev:custom": {
+    "components-docs#dev:custom": {
+      "dependsOn": ["@cfx-kit/ui-components#build:dev"],
       "cache": false,
       "persistent": true
     }

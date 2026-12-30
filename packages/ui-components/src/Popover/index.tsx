@@ -1,84 +1,45 @@
-import { useEffect, useMemo, useId, isValidElement, cloneElement, Children, Fragment, type HTMLAttributes, type ReactNode } from 'react';
-import { machine, connect, PositioningOptions } from '@zag-js/popover';
-import { useMachine, normalizeProps, Portal } from '@zag-js/react';
-import './index.css';
+'use client';
 
-interface Props {
-  id?: string;
-  open?: boolean;
-  arrow?: boolean;
-  portalled?: boolean;
-  closeOnEsc?: boolean;
-  closeOnInteractOutside?: boolean;
-  positioning?: PositioningOptions;
-  containerClassName?: string;
-  onOpen?: VoidFunction;
-  onClose?: VoidFunction;
-  children?:
-    | (({
-        contentProps,
-        closeTriggerProps,
-        close,
-      }: {
-        contentProps: HTMLAttributes<HTMLElement>;
-        closeTriggerProps: HTMLAttributes<HTMLElement>;
-        close: VoidFunction;
-      }) => JSX.Element)
-    | ReactNode;
-  trigger?: ({ triggerProps, isOpen }: { triggerProps: Omit<HTMLAttributes<HTMLElement>, 'color'>; isOpen: boolean }) => JSX.Element;
-}
+import * as PopoverPrimitive from '@radix-ui/react-popover';
+import { forwardRef } from 'react';
 
-const Popover: React.FC<Props> = ({
-  id,
-  open,
-  closeOnEsc = true,
-  closeOnInteractOutside = true,
-  arrow = false,
-  children,
-  containerClassName,
-  trigger,
-  ...props
-}) => {
-  const uniqueId = useId();
-  const [state, send] = useMachine(machine({ id: id ?? uniqueId, closeOnEsc, closeOnInteractOutside, ...props }));
-  const api = connect(state, send, normalizeProps);
-  const Wrapper = useMemo(() => (api.portalled ? Portal : Fragment), [api.portalled]);
+const Root = PopoverPrimitive.Root;
 
-  useEffect(() => {
-    if (open === true) {
-      api.open();
-    } else {
-      api.close();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+const Anchor = forwardRef<HTMLDivElement, PopoverPrimitive.PopoverAnchorProps>(({ className, ...props }, ref) => (
+  <PopoverPrimitive.Anchor ref={ref} className={['ui-popover-anchor', className].filter(Boolean).join(' ')} {...props} />
+));
+Anchor.displayName = 'Popover.Anchor';
 
-  return (
-    <>
-      {typeof trigger === 'function' ? trigger({ triggerProps: api.triggerProps, isOpen: api.isOpen }) : null}
-      {api.isOpen && (
-        <Wrapper>
-          <div className={`ui-popover${containerClassName ? ` ${containerClassName}` : ''}`} {...api.positionerProps}>
-            {arrow && (
-              <div {...api.arrowProps}>
-                <div {...api.arrowTipProps} />
-              </div>
-            )}
+const Trigger = forwardRef<HTMLButtonElement, PopoverPrimitive.PopoverTriggerProps>(({ className, ...props }, ref) => (
+  <PopoverPrimitive.Trigger ref={ref} className={['ui-popover-trigger', className].filter(Boolean).join(' ')} {...props} />
+));
+Trigger.displayName = 'Popover.Trigger';
 
-            {typeof children === 'function' && children({ contentProps: api.contentProps, closeTriggerProps: api.closeTriggerProps, close: api.close })}
-            {typeof children !== 'function' ? (
-              Children.count(children) === 1 && isValidElement(children) ? (
-                cloneElement(children, { ...api.contentProps })
-              ) : (
-                <div {...api.contentProps}>{children}</div>
-              )
-            ) : null}
-          </div>
-        </Wrapper>
-      )}
-    </>
-  );
-};
+const Portal = PopoverPrimitive.Portal;
 
-export type { PositioningOptions } from '@zag-js/popover';
-export default Popover;
+const Content = forwardRef<HTMLDivElement, PopoverPrimitive.PopoverContentProps>(({ className, side = 'bottom', ...props }, ref) => (
+  <PopoverPrimitive.Content ref={ref} side={side} className={['ui-popover-content', className].filter(Boolean).join(' ')} {...props} />
+));
+Content.displayName = 'Popover.Content';
+
+const Title = forwardRef<HTMLHeadingElement, PopoverPrimitive.PopoverTitleProps>(({ className, ...props }, ref) => (
+  <PopoverPrimitive.Title ref={ref} className={['ui-popover-title', className].filter(Boolean).join(' ')} {...props} />
+));
+Title.displayName = 'Popover.Title';
+
+const Description = forwardRef<HTMLParagraphElement, PopoverPrimitive.PopoverDescriptionProps>(({ className, ...props }, ref) => (
+  <PopoverPrimitive.Description ref={ref} className={['ui-popover-description', className].filter(Boolean).join(' ')} {...props} />
+));
+Description.displayName = 'Popover.Description';
+
+const Close = forwardRef<HTMLButtonElement, PopoverPrimitive.PopoverCloseProps>(({ className, ...props }, ref) => (
+  <PopoverPrimitive.Close ref={ref} className={['ui-popover-close', className].filter(Boolean).join(' ')} {...props} />
+));
+Close.displayName = 'Popover.Close';
+
+const Arrow = forwardRef<SVGSVGElement, PopoverPrimitive.PopoverArrowProps>(({ className, ...props }, ref) => (
+  <PopoverPrimitive.Arrow ref={ref} className={['ui-popover-arrow', className].filter(Boolean).join(' ')} {...props} />
+));
+Arrow.displayName = 'Popover.Arrow';
+
+export { Root, Anchor, Trigger, Portal, Content, Title, Description, Close, Arrow };

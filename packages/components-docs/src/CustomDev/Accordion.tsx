@@ -1,5 +1,5 @@
 import { type FC } from 'react';
-import Accordion from '@cfx-kit/ui-components/src/Accordion';
+import { Accordion } from '@cfx-kit/ui-components';
 
 const data = [
   { title: 'Watercraft', content: 'Sample accordion content' },
@@ -10,18 +10,16 @@ const data = [
 const App: FC = () => {
   return (
     <>
-      <Accordion>
-        {({ getItemProps, getTriggerProps, getContentProps }) =>
-          data.map((item) => (
-            <div {...getItemProps({ value: item.title })}>
-              <h3>
-                <button {...getTriggerProps({ value: item.title })}>{item.title}</button>
-              </h3>
-              <div {...getContentProps({ value: item.title })}>{item.content}</div>
-            </div>
-          ))
-        }
-      </Accordion>
+      <Accordion.Root type="single" collapsible>
+        {data.map((item) => (
+          <Accordion.Item key={item.title} value={item.title}>
+            <Accordion.Header>
+              <Accordion.Trigger>{item.title}</Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Content>{item.content}</Accordion.Content>
+          </Accordion.Item>
+        ))}
+      </Accordion.Root>
     </>
   );
 };
